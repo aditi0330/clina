@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  # ── LiveKit Server (local dev) ──────────────────────────
+  livekit:
+    image: livekit/livekit-server:latest
+    ports:
+      - "7880:7880"   # HTTP / WebSocket
+      - "7881:7881"   # RTC (WebRTC)
+      - "7882:7882"   # TURN/TLS
+    environment:
+      LIVEKIT_KEYS: "devkey: secret"
+      LIVEKIT_LOG_LEVEL: info
+    command: --dev --bind 0.0.0.0
